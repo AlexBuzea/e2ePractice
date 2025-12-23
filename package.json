@@ -1,0 +1,17 @@
+{
+  "name": "my-playwright-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Alex Buzea",
+  "license": "MIT",
+  "packageManager": "yarn@4.12.0",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3",
+    "playwright": "^1.57.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "playwright test --project chromium --headed"
+  }
+}
