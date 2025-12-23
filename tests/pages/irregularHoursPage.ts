@@ -1,6 +1,7 @@
 import { Page } from "playwright";
 import { expect } from "@playwright/test";
 import irregularHoursPage_content from "../content/irregularHoursPage_content";
+import axeTest from "../accessibilityTestHelper";
 
 class IrregularHoursPage {
   private readonly title: string;
@@ -24,6 +25,7 @@ class IrregularHoursPage {
         irregularHoursPage_content.rBoxText2
       ),
     ]);
+    await axeTest(page);
   }
 
   async clickCheckbox(page: Page, checkboxNumber: number): Promise<void> {

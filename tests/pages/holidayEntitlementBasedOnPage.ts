@@ -1,6 +1,7 @@
 import { Page } from "playwright";
 import { expect } from "@playwright/test";
 import holidayEntitlementPage_content from "../content/holidayEntitlementBasedOnPage_content";
+import axeTest from "../accessibilityTestHelper";
 
 class HolidayEntitlementBasedOnPage {
   private readonly title: string;
@@ -23,6 +24,7 @@ class HolidayEntitlementBasedOnPage {
         holidayEntitlementPage_content.rBoxText2
       ),
     ]);
+    await axeTest(page);
   }
 
   async clickCheckbox(page: Page, checkboxNumber: number): Promise<void> {

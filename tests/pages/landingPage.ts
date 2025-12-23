@@ -1,6 +1,7 @@
 import { Page } from "playwright";
 import { expect } from "@playwright/test";
 import landingPage_content from "../content/landingPage_content";
+import axeTest from "../accessibilityTestHelper";
 
 class LandingPage {
   private readonly url: string;
@@ -29,6 +30,7 @@ class LandingPage {
       ),
       // indentation scuffed above.
     ]);
+      await axeTest(page);
   }
 
   async continueOn(page: Page): Promise<void> {

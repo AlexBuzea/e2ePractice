@@ -1,6 +1,7 @@
 import { Page } from "playwright";
 import { expect } from "@playwright/test";
 import finalPage_content from "../content/finalPage_content";
+import axeTest from "../accessibilityTestHelper";
 
 class FinalPage {
   private readonly title: string;
@@ -19,6 +20,7 @@ class FinalPage {
       expect(page.locator('ul > li')).toContainText([finalPage_content.liText1, finalPage_content.liText2])
       
     ]);
+    await axeTest(page);
   }
 }
 

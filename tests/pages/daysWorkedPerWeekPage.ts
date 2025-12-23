@@ -1,6 +1,7 @@
 import { Page } from "playwright";
 import { expect } from "@playwright/test";
 import daysWorkedPerWeekPage_content from "../content/daysWorkedPerWeekPage_content";
+import axeTest from "../accessibilityTestHelper";
 
 class DaysWorkedPerWeekPage {
   private readonly title: string;
@@ -19,6 +20,7 @@ class DaysWorkedPerWeekPage {
       expect(page.locator(this.title)).toContainText(daysWorkedPerWeekPage_content.pageTitle),
       expect(page.locator(this.text)).toContainText(daysWorkedPerWeekPage_content.pText1),
     ]);
+    await axeTest(page);
   }
 
   async fillInput(page: Page, value: string): Promise<void> {
