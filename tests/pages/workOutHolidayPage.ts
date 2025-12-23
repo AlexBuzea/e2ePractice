@@ -10,10 +10,10 @@ class WorkOutHolidayPage {
     this.title = `.govuk-fieldset__heading`;
   }
 
-  async checkWorkOutHolidayPage(page: Page): Promise<void> {
+  async checkWorkOutHolidayPage(page: Page, workoutOrCalculate: string): Promise<void> {
     // Check elements of the page
     await Promise.all([
-      expect(page.locator(this.title)).toContainText(workOutHolidayPage_content.pageTitle),
+      expect(page.locator(this.title)).toContainText(`Do you want to ${workoutOrCalculate} holiday:`),
       expect(page.locator(`label[for="response-0"]`)).toContainText(
         workOutHolidayPage_content.rBoxText1
       ),

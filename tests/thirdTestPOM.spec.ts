@@ -33,7 +33,7 @@ test(`Page object model happy path for second test`, async ({ page }): Promise<v
     await holidayEntitlementBasedOnPage.continueOn(page);
 
     const workOutHolidayPage: WorkOutHolidayPage = new WorkOutHolidayPage();
-    await workOutHolidayPage.checkWorkOutHolidayPage(page);
+    await workOutHolidayPage.checkWorkOutHolidayPage(page, "work out");
     await workOutHolidayPage.clickCheckbox(page, 0);
     await workOutHolidayPage.continueOn(page);
 
@@ -43,7 +43,8 @@ test(`Page object model happy path for second test`, async ({ page }): Promise<v
     await daysWorkedPerWeekPage.continueOn(page);
 
     const finalPage: FinalPage = new FinalPage();
-    await finalPage.checkFinalPage(page);
+    await finalPage.checkAmountEntitlement(page, "28 days");
+    await finalPage.checkFinalPageContent(page);
 });
 
 
